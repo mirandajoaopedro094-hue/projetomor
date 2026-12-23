@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Sofia — Planeador académico</title>
+<meta name="claude:search" content="Planeador académico pessoal em português europeu para a Sofia, estudante de enfermagem veterinária. Organiza avaliações, tarefas de estudo, tarefas de praxe, calendário de 23 de dezembro a 13 de janeiro e tempo de descanso. Estética editorial com paleta verde-floresta e modo escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('sofia-tema');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+:root{--bg:#F7F5EF;--card:#EAE7DC;--ink:#101B16;--acc:#233B30;--soft:#667D6C;--line:rgba(16,27,22,.14);--on:#F7F5EF;--glow:rgba(16,27,22,.14);--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme=dark]{--bg:#0C1511;--card:#132019;--ink:#EAE7DC;--acc:#AAB5A8;--soft:#7F9383;--line:rgba(234,231,220,.13);--on:#0C1511;--glow:rgba(0,0,0,.55)}
+.praxe{--bg:#E8E2D8;--card:#DCD4C6;--ink:#1C1B1A;--acc:#632E3C;--soft:#7D5A64;--line:rgba(28,27,26,.16);--on:#E8E2D8;--glow:rgba(99,46,60,.2)}
+[data-theme=dark] .praxe{--bg:#101010;--card:#1C1B1A;--ink:#E8E2D8;--acc:#7A3A4B;--soft:#B3AAA0;--line:rgba(232,226,216,.12);--on:#E8E2D8;--glow:rgba(99,46,60,.45)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.5;min-height:100vh;padding-bottom:96px;transition:background-color .6s var(--ease),color .6s var(--ease)}
+html.tema-a-mudar *,html.tema-a-mudar *::before,html.tema-a-mudar *::after{transition:background-color .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease),fill .6s var(--ease) !important}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;letter-spacing:.35em}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{all:unset;cursor:pointer;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;letter-spacing:.05em;opacity:.55;position:relative;transition:opacity .4s var(--ease)}
+nav button:hover{opacity:.9}
+nav button.on{opacity:1}
+nav button.on::before{content:"";position:absolute;inset:6px 8px;background:var(--card);border-radius:3px;z-index:-1;animation:navIn .5s var(--ease) both}
+nav .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 40px;background:var(--bg);min-height:calc(100vh - 60px)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(44px,9vw,84px);line-height:.95;margin:14px 0 0}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(30px,5vw,40px);margin:0 0 16px;line-height:1.05}
+.lead{font-size:14px;opacity:.72;max-width:560px}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:22px;box-shadow:0 30px 60px -44px var(--glow);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card.lift:hover{transform:translateY(-3px);box-shadow:0 40px 70px -44px var(--glow)}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.muted{opacity:.7;font-size:13px}
+.btn{position:relative;overflow:hidden;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--acc);color:var(--on);border:1px solid var(--acc);border-radius:3px;padding:12px 18px;transition:filter .3s var(--ease),transform .25s var(--ease),box-shadow .3s var(--ease)}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 12px 24px -14px var(--glow)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--card);filter:none}
+.btn.small{padding:6px 12px;font-size:12px}
+.btn.danger{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.round{border-radius:50%;width:40px;height:40px;padding:0;font-size:16px;display:grid;place-items:center}
+.btn .r{position:absolute;width:44px;height:44px;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);pointer-events:none;animation:rip .7s var(--ease) forwards}
+@keyframes rip{to{transform:scale(3.2);opacity:0}}
+.field{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 2px;outline:none;transition:border-color .3s}
+.field:focus{border-color:var(--acc)}
+.field option{color:#101010}
+label.f{display:block;font-size:12px;opacity:.85;margin-bottom:12px}
+label.f>span{display:block;margin-bottom:4px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list>li{border-top:1px solid var(--line);padding:14px 0;display:flex;gap:14px;align-items:flex-start}
+ul.list>li:first-child{border-top:0}
+.check{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--soft);background:transparent;cursor:pointer;margin-top:2px;transition:transform .25s var(--ease),background .4s var(--ease),border-color .4s}
+.check:hover{background:var(--card)}
+.check:active{transform:scale(.85)}
+.check.on{background:var(--acc);border-color:var(--acc);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.task{flex:1;min-width:0}
+.task .t{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.2;transition:opacity .4s,color .4s}
+.task.done .t{text-decoration:line-through;opacity:.5}
+.task .m{font-size:12px;opacity:.65;margin-top:3px}
+.task .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:12px}
+.task input[type=date]{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:2px;outline:none}
+.pill{display:inline-block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);padding:3px 8px;border-radius:2px;margin-left:8px;vertical-align:middle}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--acc);color:var(--on);padding:12px 20px;border-radius:3px;font-size:14px;box-shadow:0 20px 40px -20px #000;animation:toastIn .6s var(--ease) both;z-index:30;max-width:90vw;text-align:center}
+.toast.out{animation:toastOut .4s ease both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes toastOut{to{opacity:0;transform:translate(-50%,8px)}}
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;margin-top:10px}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--acc);animation:fill 1.4s var(--ease) both}
+@keyframes fill{from{width:0}}
+.days{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.days>div{background:var(--bg);padding:16px 18px;transition:background .4s}
+.days>div:hover{background:var(--card)}
+.days h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22px;margin:0}
+.sec{margin-top:44px}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary .hint{display:none}
+.msg p{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;margin:0 0 14px}
+.hero{display:grid;gap:28px;align-items:center}
+@media(min-width:760px){.hero{grid-template-columns:1.25fr 1fr}}
+.plate{background:var(--card);border:1px solid var(--line);padding:18px;max-width:340px;margin:0 auto;box-shadow:0 30px 60px -40px var(--glow)}
+.plate svg{width:100%;height:auto;display:block}
+.ring-wrap{position:relative;width:150px;height:150px;margin:8px auto 0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-wrap .c{position:absolute;inset:0;display:grid;place-items:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-variant-numeric:tabular-nums}
+.countdown{display:flex;gap:22px}
+.countdown b{font-family:"Cormorant Garamond",Georgia,serif;font-size:46px;font-weight:500;display:block;line-height:1}
+/* Entrada da vista e revelação ao deslizar */
+#view.enter{animation:viewIn .7s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#view.enter .rv{opacity:0;transform:translateY(18px)}
+#view.enter .rv.vis{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+@keyframes navIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.spin{animation:spin .6s var(--ease) both}
+@keyframes spin{from{transform:rotate(-80deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:760px){
+header{padding:18px 40px}
+nav{position:sticky;top:auto;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(6,auto);justify-content:center;gap:28px;padding:0;background:var(--bg)}
+nav button{flex-direction:row;min-height:0;padding:18px 0;font-size:13px;opacity:.6;gap:8px}
+nav button.on::before{inset:auto 0 -1px 0;height:1px;background:var(--acc);border-radius:0}
+body{padding-bottom:0}
+main{padding:48px 40px 80px}
+.toast{bottom:40px}
+}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+#view.enter .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">SOFIA</span>
+  <button class="btn ghost round" id="tema" aria-label="Alternar modo claro e escuro" aria-pressed="false">☾</button>
+</header>
+
+<nav id="nav" aria-label="Principal"></nav>
+
+<main id="app"></main>
+
+<div id="toast-slot"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Dados fixos (confirmados) ---------- */
+var KEY = "sofia-planeador-v1";
+var SUBJECTS = [
+  {id:"bioquimica", name:"Bioquímica"},
+  {id:"etologia", name:"Etologia"},
+  {id:"fundamentos", name:"Fundamentos"},
+  {id:"biologia", name:"Biologia"},
+  {id:"anatomia", name:"Anatomia"},
+  {id:"aem", name:"AEM"}
+];
+var ASSESS = [
+  {s:"bioquimica", t:"Frequência", at:"2027-01-04T14:00"},
+  {s:"etologia", t:"Frequência", at:"2027-01-05T12:00"},
+  {s:"fundamentos", t:"Frequência", at:"2027-01-06T17:00"},
+  {s:"aem", t:"Teste", at:"2027-01-11T10:00"},
+  {s:"biologia", t:"Frequência", at:"2027-01-12T14:00"},
+  {s:"aem", t:"Gincana", at:"2027-01-13T09:00"}
+];
+var FREE = ["2026-12-24","2026-12-25"];
+var START = "2026-12-23", END = "2027-01-13";
+var NAV = [
+  {k:"inicio", n:"01", l:"Início", s:"Início"},
+  {k:"calendario", n:"02", l:"Calendário", s:"Calendário"},
+  {k:"estudos", n:"03", l:"Estudos", s:"Estudos"},
+  {k:"praxe", n:"04", l:"Praxe", s:"Praxe"},
+  {k:"tempo", n:"05", l:"Tempo para ti", s:"Tempo"},
+  {k:"progresso", n:"06", l:"Progresso", s:"Progresso"}
+];
+var CELEBRA = ["Boa, Sofia. Mais uma coisa resolvida.","Pequenos passos também são progresso.","Estás a avançar, mesmo que às vezes não pareça.","Está tudo bem. Podes respirar."];
+var MSG = [
+  "Sabemos que tens muita coisa para fazer e que, às vezes, parece que tudo precisa de acontecer ao mesmo tempo.",
+  "Por isso, criámos este pequeno espaço para ti.",
+  "Aqui tens as tuas tarefas, os teus estudos, os teus trabalhos e tudo aquilo que precisas de organizar.",
+  "Mas há uma coisa que queremos que te lembres: não precisas de fazer tudo hoje.",
+  "Não precisas de ser produtiva a todas as horas. Também mereces descansar, aproveitar o Natal, rir, sair, estar com quem gostas e simplesmente aproveitar as tuas férias.",
+  "Um passo de cada vez. Está tudo bem."
+];
+
+/* ---------- Estado e armazenamento ---------- */
+var state = { view:"inicio", tasks:[], form:null, confirm:null, toast:null };
+var lastView = null;
+var uid = function(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); };
+function T(title, area, subject, responsible, afterClasses){
+  return {id:uid(), title:title, area:area, subject:subject||"", responsible:responsible||"", afterClasses:!!afterClasses, date:"", minutes:60, notes:"", done:false, doneAt:null};
+}
+function seed(){
+  return [
+    T("Fazer o caderno de Bioquímica","academico","bioquimica"),
+    T("Estudar teoria de Bioquímica","academico","bioquimica"),
+    T("Estudar prática de Bioquímica","academico","bioquimica"),
+    T("Fazer exercícios de Bioquímica","academico","bioquimica"),
+    T("Rever matéria de Bioquímica","academico","bioquimica"),
+    T("Terminar o trabalho de Etologia","academico","etologia"),
+    T("Estudar teoria de Etologia","academico","etologia"),
+    T("Estudar prática de Etologia","academico","etologia"),
+    T("Rever matéria de Etologia","academico","etologia"),
+    T("Estudar matéria de Fundamentos","academico","fundamentos"),
+    T("Fazer revisões de Fundamentos","academico","fundamentos"),
+    T("Preparar componente prática de Fundamentos","academico","fundamentos"),
+    T("Estudar teoria de Biologia","academico","biologia"),
+    T("Estudar prática de Biologia","academico","biologia"),
+    T("Fazer exercícios de Biologia","academico","biologia"),
+    T("Rever matéria de Biologia","academico","biologia"),
+    T("Estudar teoria de Anatomia","academico","anatomia"),
+    T("Estudar prática de Anatomia","academico","anatomia"),
+    T("Rever matéria de Anatomia","academico","anatomia"),
+    T("Preparar o teste de AEM","academico","aem"),
+    T("Preparar a gincana de AEM","academico","aem"),
+    T("Terminar a página ilustrada do OLX (venda de um cavalo)","praxe","","Mestre Afonso"),
+    T("Criar um leão ou tigre de peluche feito à mão","praxe","","Mestre Loureiro"),
+    T("Escrever 100 razões para escolher o Mestre Dias como madrinha","praxe","","Mestre Loureiro"),
+    T("Criar algo relacionado com \"Aqueles 3\"","praxe","","Mestre Bárbara"),
+    T("Completar duas folhas manuscritas com o Almirante Manel","praxe","","Almirante Manel",true),
+    T("Saltar para o tanque","praxe","","Almirante Carlos",true)
+  ];
+}
+function load(){
+  try{ var raw = localStorage.getItem(KEY); if(raw){ state.tasks = JSON.parse(raw); return; } }catch(e){}
+  state.tasks = seed(); save();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state.tasks)); }catch(e){ flash("Não foi possível guardar neste navegador."); } }
+
+/* ---------- Utilitários ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function days(){ var out=[], d=new Date(START+"T12:00"), e=new Date(END+"T12:00"); while(d<=e){ out.push(ymd(d)); d.setDate(d.getDate()+1); } return out; }
+function fmtDay(s){ return new Intl.DateTimeFormat("pt-PT", {weekday:"long",day:"numeric",month:"long"}).format(new Date(s+"T12:00")); }
+function fmtDate(d, o){ return new Intl.DateTimeFormat("pt-PT", o).format(d); }
+function inHolidays(s){ return s>=START && s<=END; }
+function subjName(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i].name; return ""; }
+function pct(list){ if(!list.length) return 0; return Math.round(list.filter(function(t){return t.done;}).length/list.length*100); }
+function nextAssess(){
+  var now = new Date();
+  for(var i=0;i<ASSESS.length;i++){ var d=new Date(ASSESS[i].at); if(d>now) return {a:ASSESS[i], d:d}; }
+  return null;
+}
+function restCopy(today){
+  if(FREE.indexOf(today)>=0) return {t:"Hoje é um dia livre.", x:"Não há nada marcado. Aproveita sem culpa."};
+  if(today<FREE[0]){
+    var dias = Math.ceil((new Date(FREE[0]+"T00:00")-new Date(today+"T00:00"))/86400000);
+    return {t: dias===1?"Falta 1 dia para o Natal.":"Faltam "+dias+" dias para o Natal.", x:"Os dias 24 e 25 de dezembro ficam completamente livres."};
+  }
+  return {t:"Descansar também faz parte do plano.", x:"Um passo de cada vez."};
+}
+function flash(msg){
+  state.toast = msg; render();
+  clearTimeout(flash._t);
+  flash._t = setTimeout(function(){ var el=document.querySelector(".toast"); if(el){ el.classList.add("out"); } setTimeout(function(){ state.toast=null; render(); }, 380); }, 3000);
+}
+
+/* ---------- Ações ---------- */
+function find(id){ for(var i=0;i<state.tasks.length;i++) if(state.tasks[i].id===id) return state.tasks[i]; return null; }
+function toggle(id){
+  var t = find(id); if(!t) return;
+  t.done = !t.done; t.doneAt = t.done ? new Date().toISOString() : null; save();
+  if(t.done) flash(CELEBRA[Math.floor(Math.random()*CELEBRA.length)]); else render();
+}
+function setDate(id, v){
+  var t = find(id); if(!t) return;
+  if(t.afterClasses && v && inHolidays(v)){ flash("Esta tarefa de praxe só pode ficar para depois de 13 de janeiro, para respeitar as férias."); return; }
+  t.date = v || ""; save(); render();
+}
+function remove(id){
+  if(state.confirm!==id){ state.confirm=id; render(); return; }
+  state.tasks = state.tasks.filter(function(t){return t.id!==id;}); state.confirm=null; save(); flash("Tarefa apagada."); 
+}
+function addFrom(form){
+  var f = new FormData(form);
+  var title = String(f.get("title")||"").trim(); if(!title) return;
+  var area = String(f.get("area")||"academico");
+  var date = String(f.get("date")||"");
+  var after = f.get("after")==="on";
+  if(area==="praxe" && after && inHolidays(date)){ flash("Tarefas de praxe depois das aulas não podem ficar nas férias."); return; }
+  var t = T(title, area, area==="academico"?String(f.get("subject")||""):"", area==="praxe"?String(f.get("responsible")||"").trim():"", after);
+  t.date = date; t.minutes = Number(f.get("minutes"))||60; t.notes = String(f.get("notes")||"").trim();
+  state.tasks.push(t); state.form=null; save(); flash("Tarefa guardada.");
+}
+
+/* ---------- Componentes ---------- */
+function taskHTML(t, opts){
+  opts = opts||{};
+  var meta = [];
+  if(opts.showArea) meta.push({academico:"Académico",praxe:"Praxe",pessoal:"Pessoal"}[t.area]);
+  if(t.subject) meta.push(subjName(t.subject));
+  if(t.responsible) meta.push(t.responsible);
+  meta.push(t.minutes+" min");
+  var del = state.confirm===t.id ? '<button class="btn danger small" data-act="del" data-id="'+t.id+'">Confirmar</button>' : '<button class="btn ghost small" data-act="del" data-id="'+t.id+'">Apagar</button>';
+  return '<li class="rv">'+
+    '<button class="check'+(t.done?' on':'')+'" data-act="toggle" data-id="'+t.id+'" aria-label="'+(t.done?'Desfazer':'Concluir')+' '+esc(t.title)+'"></button>'+
+    '<div class="task'+(t.done?' done':'')+'">'+
+      '<div class="t">'+esc(t.title)+(t.afterClasses?'<span class="pill">após aulas</span>':'')+'</div>'+
+      '<div class="m">'+esc(meta.join(" · "))+'</div>'+
+      (t.notes?'<div class="m" style="opacity:.85;margin-top:6px">'+esc(t.notes)+'</div>':'')+
+      '<div class="row"><label>Dia <input type="date" value="'+esc(t.date)+'" data-act="date" data-id="'+t.id+'"></label>'+del+'</div>'+
+    '</div></li>';
+}
+function addFormHTML(area){
+  var isP = area==="praxe";
+  var subj = '<select class="field" name="subject"><option value="">Sem disciplina</option>'+SUBJECTS.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>';}).join("")+'</select>';
+  return '<form class="card rv vis" id="add" style="margin-top:28px" data-area="'+area+'">'+
+    '<div class="grid g2">'+
+      '<label class="f" style="grid-column:1/-1"><span class="eyebrow">Tarefa</span><input class="field" name="title" required placeholder="O que queres fazer?"></label>'+
+      '<input type="hidden" name="area" value="'+area+'">'+
+      (isP?'<label class="f"><span class="eyebrow">Responsável</span><input class="field" name="responsible" placeholder="Ex.: Mestre Afonso"></label>':'<label class="f"><span class="eyebrow">Disciplina</span>'+subj+'</label>')+
+      '<label class="f"><span class="eyebrow">Dia (opcional)</span><input class="field" type="date" name="date"></label>'+
+      '<label class="f"><span class="eyebrow">Duração (min)</span><input class="field" type="number" name="minutes" min="5" step="5" value="60"></label>'+
+      (isP?'<label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="after"> Só depois das aulas</label>':'')+
+      '<label class="f" style="grid-column:1/-1"><span class="eyebrow">Notas</span><textarea class="field" name="notes" rows="2"></textarea></label>'+
+    '</div>'+
+    '<div style="display:flex;justify-content:flex-end;gap:10px"><button type="button" class="btn ghost" data-act="close-form">Fechar</button><button class="btn" type="submit">Guardar tarefa</button></div>'+
+  '</form>';
+}
+function addSection(area){
+  if(state.form===area) return addFormHTML(area);
+  return '<div class="rv" style="margin-top:28px"><button class="btn" data-act="open-form" data-area="'+area+'">'+(area==="praxe"?"Nova tarefa de praxe":"Nova tarefa")+'</button></div>';
+}
+function listOf(arr){
+  var pending = arr.filter(function(t){return !t.done;}), done = arr.filter(function(t){return t.done;});
+  return (pending.length?'<ul class="list">'+pending.map(function(t){return taskHTML(t,{});}).join("")+'</ul>':'<p class="serif rv" style="font-size:20px;font-style:italic;opacity:.7">Nada pendente. Aproveita o momento.</p>')+
+    (done.length?'<details class="rv" style="margin-top:24px"><summary class="eyebrow">Concluídas ('+done.length+')</summary><ul class="list" style="margin-top:10px">'+done.map(function(t){return taskHTML(t,{});}).join("")+'</ul></details>':'');
+}
+function bigRing(v){
+  var r=68, c=2*Math.PI*r;
+  return '<div class="ring-wrap rv" role="img" aria-label="Progresso geral '+v+'%">'+
+    '<svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">'+
+      '<circle cx="75" cy="75" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="2"/>'+
+      '<circle cx="75" cy="75" r="'+r+'" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+c+'" style="--c:'+c+'px;--t:'+(c*(1-v/100))+'px;stroke-dashoffset:'+(c*(1-v/100))+';animation:ring 1.6s var(--ease) both"/>'+
+    '</svg><div class="c">'+v+'%</div></div>'+
+    '<style>@keyframes ring{from{stroke-dashoffset:'+c+'}}</style>';
+}
+/* Ilustrações desenhadas à mão (SVG) */
+var PLATE_VET = '<svg viewBox="0 0 400 480" role="img" aria-label="Placa ilustrada: ramo botânico sobre diagrama anatómico">'+
+  '<g style="stroke:var(--ink);fill:none;stroke-width:.8;opacity:.4"><rect x="20" y="20" width="360" height="440"/><circle cx="200" cy="220" r="150" stroke-dasharray="2 6"/><circle cx="200" cy="220" r="104"/><line x1="200" y1="50" x2="200" y2="390" stroke-dasharray="1 5"/><line x1="30" y1="220" x2="370" y2="220" stroke-dasharray="1 5"/></g>'+
+  '<g class="draw" style="stroke:var(--acc);fill:none;stroke-width:1.2;stroke-linecap:round"><path d="M200 400 C 200 330, 196 250, 204 120"/><path d="M201 300 C 168 292, 146 262, 150 228 C 180 234, 198 262, 201 300 Z"/><path d="M203 236 C 234 226, 256 198, 254 164 C 224 170, 206 200, 203 236 Z"/><path d="M204 176 C 184 164, 174 142, 180 112 C 202 120, 210 146, 204 176 Z"/><path d="M202 340 C 224 334, 240 318, 246 296 C 224 298, 208 314, 202 340 Z"/></g>'+
+  '<g style="fill:var(--acc)"><circle cx="204" cy="120" r="3"/><circle cx="200" cy="400" r="2.5"/></g>'+
+  '<text x="40" y="436" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:15px;font-style:italic;fill:var(--ink)" opacity=".75">Fig. I — Anatomia comparada</text>'+
+  '<text x="360" y="54" text-anchor="end" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:11px;letter-spacing:3px;fill:var(--ink)" opacity=".5">SOFIA</text></svg>';
+var PLATE_PRAXE = '<svg viewBox="0 0 400 300" role="img" aria-label="Capelo académico">'+
+  '<g style="stroke:var(--ink);fill:none;stroke-width:.8;opacity:.35"><rect x="20" y="20" width="360" height="260"/><rect x="32" y="32" width="336" height="236" stroke-dasharray="1 4"/></g>'+
+  '<g class="draw" style="stroke:var(--acc);fill:none;stroke-width:1.4;stroke-linejoin:round"><polygon points="200,58 336,124 200,190 64,124"/><path d="M134 156 L134 220 C 134 246, 266 246, 266 220 L266 156"/><path d="M200 124 L304 136"/><path d="M304 136 L304 228"/><circle cx="304" cy="240" r="7"/></g>'+
+  '<text x="200" y="278" text-anchor="middle" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:16px;font-style:italic;fill:var(--ink)" opacity=".8">Fig. II — Tradição</text></svg>';
+
+/* ---------- Vistas ---------- */
+var V = {};
+
+V.inicio = function(){
+  var today = ymd(new Date());
+  var todays = state.tasks.filter(function(t){return t.date===today && !t.done;});
+  var doneToday = state.tasks.filter(function(t){return t.done && t.doneAt && ymd(new Date(t.doneAt))===today;}).length;
+  var na = nextAssess(); var rest = restCopy(today);
+  var overall = pct(state.tasks);
+  var cd = null;
+  if(na){ var ms=na.d-new Date(); cd={d:Math.floor(ms/86400000), h:Math.floor(ms%86400000/3600000)}; }
+  var acad = state.tasks.filter(function(t){return t.area==="academico";});
+  return '<section class="hero">'+
+    '<div class="rv"><p class="eyebrow">'+esc(fmtDate(new Date(),{weekday:"long",day:"numeric",month:"long"}))+'</p>'+
+      '<h1>Olá, Sofia.</h1>'+
+      '<p class="serif" style="font-size:clamp(22px,3.4vw,30px);line-height:1.3;max-width:620px;margin:22px 0 10px">Há muita coisa a acontecer, mas não precisas de pensar em tudo ao mesmo tempo.</p>'+
+      '<p class="lead">Organizámos este espaço para te ajudar a respirar, estudar com tranquilidade e aproveitar também as tuas férias.</p>'+
+      '<div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="go" data-view="calendario">Ver o calendário</button><button class="btn ghost" data-act="go" data-view="estudos">Percurso académico</button></div>'+
+    '</div>'+
+    '<div class="rv" style="--d:150ms"><div class="plate">'+PLATE_VET+'</div></div>'+
+  '</section>'+
+  '<section class="grid g3 sec">'+
+    '<div class="card lift rv" style="--d:60ms"><p class="eyebrow">Próxima avaliação</p>'+
+      (na?'<h2 style="margin-top:12px;font-size:28px">'+esc(subjName(na.a.s))+' · '+esc(na.a.t)+'</h2><p class="muted">'+esc(fmtDate(na.d,{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))+'</p>'+
+        '<div class="countdown" style="margin-top:16px"><div><b>'+cd.d+'</b><span class="muted">dias</span></div><div><b>'+cd.h+'</b><span class="muted">horas</span></div></div>'
+        :'<p class="serif" style="font-size:22px;margin-top:12px">Sem avaliações previstas.</p>')+
+    '</div>'+
+    '<div class="card lift rv" style="--d:140ms"><p class="eyebrow">Hoje</p><div class="big" style="margin-top:10px">'+todays.length+'</div><p class="muted">'+(todays.length===1?"tarefa marcada":"tarefas marcadas")+' · '+doneToday+' concluída(s) hoje</p></div>'+
+    '<div class="card lift rv" style="--d:220ms;text-align:center"><p class="eyebrow">Progresso geral</p>'+bigRing(overall)+'</div>'+
+  '</section>'+
+  '<section class="grid g2 sec">'+
+    '<div class="rv"><h2>Próximas avaliações</h2>'+
+      '<ul class="list">'+ASSESS.filter(function(a){return new Date(a.at)>new Date();}).slice(0,4).map(function(a){
+        return '<li style="justify-content:space-between" class="rv"><div><div class="serif" style="font-size:22px">'+esc(subjName(a.s))+'</div><div class="muted">'+esc(a.t)+' · '+esc(fmtDate(new Date(a.at),{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+'</div></div></li>';
+      }).join("")+'</ul>'+
+      '<p class="muted" style="margin-top:14px">Anatomia: data ainda por confirmar.</p></div>'+
+    '<div class="rv" style="--d:100ms"><h2>Para hoje</h2>'+
+      (todays.length?'<ul class="list">'+todays.slice(0,6).map(function(t){return '<li><div class="serif" style="font-size:20px">'+esc(t.title)+'</div></li>';}).join("")+'</ul>':'<p class="serif" style="font-size:20px;font-style:italic;opacity:.75">Não faz mal se hoje precisares de abrandar.</p>')+
+    '</div>'+
+  '</section>'+
+  '<section class="sec card msg rv" style="max-width:680px"><details><summary><p class="eyebrow">Uma mensagem para ti</p><p class="serif" style="font-size:26px;margin-top:10px">Sofia,</p><p class="muted hint">Toca para ler com calma.</p></summary>'+
+    '<div style="margin-top:18px">'+MSG.map(function(p){return '<p>'+esc(p)+'</p>';}).join("")+'<p style="text-align:right">Está tudo bem. ❤️</p></div></details></section>'+
+  '<section class="sec rv" style="text-align:center"><p class="serif" style="font-size:clamp(22px,3vw,28px);font-style:italic;max-width:620px;margin:0 auto;line-height:1.35">Não tens de fazer tudo de uma vez. Tens um caminho, e agora tens um espaço para o percorrer com calma.</p></section>';
+};
+
+V.calendario = function(){
+  var all = days(), today = ymd(new Date());
+  var cards = all.map(function(d, i){
+    var dayT = state.tasks.filter(function(t){return t.date===d && !t.done;});
+    var dayA = ASSESS.filter(function(a){return a.at.slice(0,10)===d;});
+    var free = FREE.indexOf(d)>=0;
+    var body = dayA.map(function(a){return '<div style="font-weight:600;font-size:14px">'+a.at.slice(11,16)+' · '+esc(subjName(a.s))+' — '+esc(a.t)+'</div>';}).join("")+
+      dayT.slice(0,4).map(function(t){return '<div class="muted" style="font-size:14px;opacity:.85">'+esc(t.title)+'</div>';}).join("")+
+      (dayT.length>4?'<div class="muted">+ '+(dayT.length-4)+' outras</div>':'')+
+      (!dayA.length && !dayT.length?'<div class="muted">'+(free?'Totalmente livre.':'Espaço livre.')+'</div>':'');
+    return '<div class="rv" style="--d:'+Math.min(i*25,400)+'ms;'+(d===today?'box-shadow:inset 3px 0 0 var(--acc)':'')+'"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>'+esc(fmtDay(d))+'</h3>'+(free?'<span class="pill">dia livre</span>':'')+'</div><div style="margin-top:8px;display:grid;gap:4px">'+body+'</div></div>';
+  }).join("");
+  var unsched = state.tasks.filter(function(t){return !t.date && !t.done;});
+  return '<p class="eyebrow rv">02 — Calendário</p><h1 class="rv" style="font-size:clamp(42px,7vw,64px)">Calendário</h1>'+
+    '<p class="lead rv" style="margin-top:12px">De 23 de dezembro a 13 de janeiro. Nada é obrigatório: agenda apenas o que te faz sentido, quando te faz sentido.</p>'+
+    '<div class="sec days">'+cards+'</div>'+
+    '<section class="sec rv"><h2>Por agendar</h2>'+(unsched.length?'<ul class="list">'+unsched.map(function(t){return taskHTML(t,{showArea:true});}).join("")+'</ul>':'<p class="muted">Tudo agendado. Ou nada, e também está bem.</p>')+'</section>'+
+    addSection("academico");
+};
+
+V.estudos = function(){
+  var acad = state.tasks.filter(function(t){return t.area==="academico";});
+  var cards = SUBJECTS.map(function(s, i){
+    var list = acad.filter(function(t){return t.subject===s.id;});
+    var ex = ASSESS.filter(function(a){return a.s===s.id;});
+    var p = pct(list);
+    return '<article class="card lift rv" style="--d:'+(i*70)+'ms"><p class="eyebrow">'+(s.id==="anatomia"?"Data a confirmar":"Avaliação")+'</p><h2 style="margin-top:10px;font-size:30px">'+s.name+'</h2>'+
+      '<ul style="margin:0 0 14px;padding:0;list-style:none;font-size:13px;opacity:.78">'+
+      (ex.length?ex.map(function(e){return '<li>'+esc(e.t)+' · '+esc(fmtDate(new Date(e.at),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+'</li>';}).join(""):'<li>Ainda não confirmada.</li>')+'</ul>'+
+      '<div class="muted" style="display:flex;justify-content:space-between"><span>'+list.filter(function(t){return t.done;}).length+' de '+list.length+' concluídas</span><span>'+p+'%</span></div>'+
+      '<div class="bar"><i style="width:'+p+'%"></i></div></article>';
+  }).join("");
+  return '<p class="eyebrow rv">03 — Estudos</p><h1 class="rv" style="font-size:clamp(42px,7vw,64px)">Percurso académico</h1>'+
+    '<p class="lead rv" style="margin-top:12px">Um espaço para organizar o teu estudo, acompanhar a tua evolução e preparar cada avaliação com tranquilidade.</p>'+
+    '<div class="sec grid g3">'+cards+'</div>'+
+    '<section class="sec rv"><h2>Tarefas académicas</h2>'+listOf(acad)+'</section>'+addSection("academico");
+};
+
+V.praxe = function(){
+  var p = state.tasks.filter(function(t){return t.area==="praxe";});
+  var resp = [];
+  p.forEach(function(t){ var r=t.responsible||"Sem responsável"; if(resp.indexOf(r)<0) resp.push(r); });
+  var groups = resp.map(function(r, i){
+    var list = p.filter(function(t){return (t.responsible||"Sem responsável")===r;});
+    return '<div class="rv" style="--d:'+(i*80)+'ms;border-top:1px solid var(--line);padding-top:18px;margin-top:26px"><h2 style="font-size:30px">'+esc(r)+'</h2><p class="eyebrow">'+list.length+' tarefa(s)</p></div>';
+  }).join("");
+  return '<div class="praxe" style="background:var(--bg);color:var(--ink);margin:-32px -20px -40px;padding:32px 20px 48px;min-height:100%;transition:background-color .6s var(--ease)">'+
+    '<div class="rv" style="display:grid;gap:28px;align-items:center" ><div>'+
+      '<p class="eyebrow">04 — Praxe</p><h1 style="font-size:clamp(44px,8vw,80px)">Entre tradições e memórias.</h1>'+
+      '<p class="lead" style="margin-top:14px">Cada tarefa tem o seu mestre. As tarefas para depois das aulas só aparecem no calendário quando as aulas recomeçarem.</p></div>'+
+      '<div class="plate" style="max-width:300px;margin:0">'+PLATE_PRAXE+'</div></div>'+
+    groups+'<section class="sec rv"><h2>Tarefas de praxe</h2>'+listOf(p)+'</section>'+
+    addSection("praxe")+
+  '</div>';
+};
+
+V.tempo = function(){
+  return '<p class="eyebrow rv">05 — Tempo para ti</p><h1 class="rv" style="font-size:clamp(44px,8vw,80px)">Descansar também faz parte do plano.</h1>'+
+    '<p class="lead rv" style="margin-top:14px">Não é um espaço vazio a preencher. É parte do caminho.</p>'+
+    '<div class="sec grid g2">'+
+      '<div class="card lift rv" style="--d:60ms"><p class="eyebrow">24 e 25 de dezembro</p><h2 style="margin-top:12px">Dias completamente livres.</h2><p class="muted">Sem tarefas, sem contas. Natal com quem gostas.</p></div>'+
+      '<div class="card lift rv" style="--d:140ms"><p class="eyebrow">Ritmo sugerido</p><ul class="serif" style="font-size:22px;margin:14px 0 8px;padding-left:18px"><li>Dias úteis: cerca de 4 a 5 horas de trabalho.</li><li style="margin-top:8px">Fins de semana: cerca de 2 a 3 horas.</li></ul><p class="muted">São planos, não limites. Ajusta como precisares.</p></div>'+
+    '</div>'+
+    '<p class="serif sec rv" style="font-size:clamp(24px,3.6vw,32px);font-style:italic;text-align:center;max-width:640px;margin-left:auto;margin-right:auto;line-height:1.35">Rir, sair, dormir bem, comer com calma. Isto também é produtivo à sua maneira.</p>';
+};
+
+V.progresso = function(){
+  var all = state.tasks, ac = all.filter(function(t){return t.area==="academico";}), pr = all.filter(function(t){return t.area==="praxe";});
+  function bar(label, v, i){ return '<div class="rv" style="--d:'+(i*90)+'ms"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="eyebrow">'+label+'</span><span class="serif" style="font-size:34px">'+v+'%</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'; }
+  var up = ASSESS.filter(function(a){return new Date(a.at)>new Date();});
+  return '<p class="eyebrow rv">06 — Progresso</p><h1 class="rv" style="font-size:clamp(42px,7vw,64px)">Estás a avançar.</h1>'+
+    '<p class="lead rv" style="margin-top:12px">Mesmo que às vezes não pareça. Pequenos passos também são progresso.</p>'+
+    '<div class="sec grid g3" style="gap:32px">'+bar("Geral",pct(all),0)+bar("Académico",pct(ac),1)+bar("Praxe",pct(pr),2)+'</div>'+
+    '<div class="sec card rv"><p class="eyebrow">Tarefas concluídas</p><div class="big" style="margin-top:10px">'+all.filter(function(t){return t.done;}).length+' <span style="font-family:Manrope;font-size:16px;opacity:.6">de '+all.length+'</span></div></div>'+
+    '<section class="sec rv"><h2>Próximas avaliações</h2><ul class="list">'+up.map(function(a){return '<li style="justify-content:space-between"><span class="serif" style="font-size:22px">'+esc(subjName(a.s))+' — '+esc(a.t)+'</span><span class="muted">'+esc(fmtDate(new Date(a.at),{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))+'</span></li>';}).join("")+'</ul></section>';
+};
+
+/* ---------- Render ---------- */
+function render(){
+  var changed = state.view !== lastView;
+  lastView = state.view;
+  var nav = document.getElementById("nav");
+  nav.innerHTML = NAV.map(function(n){ return '<button class="'+(state.view===n.k?"on":"")+'" data-act="go" data-view="'+n.k+'" aria-current="'+(state.view===n.k?"page":"false")+'"><span class="n">'+n.n+'</span><span>'+n.s+'</span></button>'; }).join("");
+  var app = document.getElementById("app");
+  app.innerHTML = '<div id="view" class="'+(changed?"enter":"")+'">'+V[state.view]()+'</div>';
+  if(changed) observeReveals();
+  var slot = document.getElementById("toast-slot");
+  slot.innerHTML = state.toast ? '<div class="toast" role="status" aria-live="polite">'+esc(state.toast)+'</div>' : '';
+  var isDark = document.documentElement.dataset.theme==="dark";
+  var tb = document.getElementById("tema");
+  tb.textContent = isDark ? "☀" : "☾";
+  tb.setAttribute("aria-pressed", String(isDark));
+}
+
+/* Revelação ao deslizar (scroll-triggered) */
+var io = null;
+function observeReveals(){
+  var items = document.querySelectorAll("#view.enter .rv");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce || !("IntersectionObserver" in window)){ items.forEach(function(el){ el.classList.add("vis"); }); return; }
+  if(io) io.disconnect();
+  io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("vis"); io.unobserve(en.target); } });
+  }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
+  items.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight) el.classList.add("vis"); else io.observe(el);
+  });
+}
+
+/* Efeito de onda nos botões */
+document.addEventListener("pointerdown", function(e){
+  var b = e.target.closest(".btn");
+  if(!b || b.disabled) return;
+  var rect = b.getBoundingClientRect();
+  var s = document.createElement("span");
+  s.className = "r";
+  s.style.left = (e.clientX - rect.left - 22)+"px";
+  s.style.top = (e.clientY - rect.top - 22)+"px";
+  b.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 720);
+});
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]"); if(!el) return;
+  var act = el.getAttribute("data-act");
+  if(act==="go"){ state.view = el.getAttribute("data-view"); state.form=null; state.confirm=null; window.scrollTo({top:0,behavior:"smooth"}); render(); }
+  else if(act==="toggle") toggle(el.getAttribute("data-id"));
+  else if(act==="del") remove(el.getAttribute("data-id"));
+  else if(act==="open-form"){ state.form = el.getAttribute("data-area"); render(); setTimeout(function(){ var f=document.querySelector("#add input[name=title]"); if(f) f.focus(); },60); }
+  else if(act==="close-form"){ state.form=null; render(); }
+});
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if(el.getAttribute && el.getAttribute("data-act")==="date") setDate(el.getAttribute("data-id"), el.value);
+});
+document.addEventListener("submit", function(e){
+  if(e.target.id==="add"){ e.preventDefault(); addFrom(e.target); render(); }
+});
+document.getElementById("tema").addEventListener("click", function(){
+  var next = document.documentElement.dataset.theme==="dark" ? "light" : "dark";
+  document.documentElement.classList.add("tema-a-mudar");
+  document.documentElement.dataset.theme = next;
+  try{ localStorage.setItem("sofia-tema", next); }catch(e){}
+  render();
+  var tb = document.getElementById("tema"); tb.classList.remove("spin"); void tb.offsetWidth; tb.classList.add("spin");
+  setTimeout(function(){ document.documentElement.classList.remove("tema-a-mudar"); }, 700);
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(e){
+  try{ if(localStorage.getItem("sofia-tema")) return; }catch(err){}
+  document.documentElement.dataset.theme = e.matches ? "dark" : "light"; render();
+});
+
+load();
+render();
+})();
+</script>
+</body>
+</html>
